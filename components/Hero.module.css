@@ -1,0 +1,299 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(48px, 7vw, 92px);
+  padding-bottom: clamp(72px, 9vw, 112px);
+  background: radial-gradient(
+      ellipse 70% 60% at 85% 15%,
+      rgba(37, 99, 235, 0.09),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 50% at 10% 85%,
+      rgba(13, 148, 136, 0.06),
+      transparent 65%
+    ),
+    var(--bg-page);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+      to right,
+      rgba(15, 23, 42, 0.03) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 35%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 75% at 50% 35%,
+    #000 40%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.eyebrowPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-hover);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 22px;
+}
+
+.eyebrowDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+.heading {
+  font-size: clamp(2.35rem, 5.2vw, 3.7rem);
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+  margin-bottom: 22px;
+  max-width: 14.5ch;
+}
+
+.headingAccent {
+  color: var(--accent);
+  position: relative;
+}
+
+.intro {
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  line-height: 1.72;
+  color: var(--text-secondary);
+  max-width: 54ch;
+  margin-bottom: 34px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 0.94rem;
+  font-weight: 600;
+  border: 1px solid var(--accent);
+  box-shadow: var(--shadow-accent);
+  transition: background-color var(--transition-fast),
+    border-color var(--transition-fast), transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.primaryBtn:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 13px 24px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.94rem;
+  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-fast),
+    background-color var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.secondaryBtn:hover {
+  border-color: var(--accent-border);
+  background-color: var(--accent-soft);
+  color: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-sm);
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.socialLink:hover {
+  color: var(--accent);
+  border-color: var(--accent-border);
+  background-color: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+.mediaCol {
+  display: flex;
+  justify-content: center;
+}
+
+.portraitWrap {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+}
+
+.portraitBackdrop {
+  position: absolute;
+  inset: 12px -12px -12px 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-soft), var(--indigo-soft));
+  border: 1px solid var(--accent-border);
+  z-index: 0;
+}
+
+.portraitFrame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  border: 2px solid var(--bg-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.portraitImage {
+  object-fit: cover;
+  object-position: center center;
+}
+
+.portraitPlaceholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #ffffff 0%, #eff6ff 60%, #e0e7ff 100%);
+}
+
+.placeholderGrid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--accent-border) 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+  opacity: 0.55;
+}
+
+.placeholderContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 24px;
+}
+
+.placeholderIcon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: var(--bg-surface);
+  border: 2px solid var(--accent-border);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.placeholderName {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.placeholderRole {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent-hover);
+}
+
+.placeholderHint {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  margin-top: 4px;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 1.22fr 0.88fr;
+    gap: 60px;
+  }
+
+  .mediaCol {
+    justify-content: flex-end;
+  }
+
+  .portraitWrap {
+    max-width: 380px;
+  }
+}
